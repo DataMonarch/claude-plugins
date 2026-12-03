@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "datamonarch",
+  "description": "Claude Code plugins for team workflows",
+  "owner": {
+    "name": "DataMonarch"
+  },
+  "plugins": [
+    {
+      "name": "qa-pipeline",
+      "description": "QA pipeline: blast-radius discovery, user journeys, layered test plans (code, API, UI, browser), real-system execution, deduplicated GitHub issues and a visual report, for a PR, recent changes or a full product test.",
+      "version": "0.4.0",
+      "source": "./plugins/qa-pipeline",
+      "category": "testing"
+    }
+  ]
+}

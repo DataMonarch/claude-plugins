@@ -1,0 +1,8 @@
+{
+  "name": "qa-pipeline",
+  "version": "0.4.0",
+  "description": "QA pipeline: test a PR, recent changes or a whole product, with blast-radius discovery, journeys, layered tests, deduplicated issues and a visual report.",
+  "author": {
+    "name": "DataMonarch"
+  }
+}
