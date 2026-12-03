@@ -1,12 +1,20 @@
 # Claude Code team plugins
 
-Team workflows for Claude Code.
+Claude Code plugins for team workflows.
 
-### qa-pipeline
+## qa-pipeline
 
-Skill: `qa`, run as `/qa-pipeline:qa`. It tests a PR, a branch, the changes since the last deploy, or a whole product. It
-finds the blast radius, writes user journeys and a layered test plan (code, API, UI, browser), and runs the plan against
-real systems. It then files GitHub issues with no duplicates and publishes a visual report.
+Turns "test this" into an answer you can act on. Point it at a PR, a branch, the changes since the last deploy, or a
+whole product, and you get:
+
+- **Blast radius**: what the change can reach beyond its diff (callers, other repos, stored data, roles), and where the
+  test setup differs from production.
+- **A test plan**: user journeys per role, then cases per layer (code, API, UI, browser), with the ones worth adding
+  to CI marked.
+- **Results from the real deployed build**, pinned to the exact version that ran, within a dollar cap.
+- **GitHub issues**: one per defect, checked for duplicates, with the cause at `path:line` and steps to verify the fix.
+  Nothing is filed until you approve it.
+- **A report**: one HTML page with what passed, what failed, and what could not be tested and why.
 
 ## Install
 
@@ -51,17 +59,8 @@ Ask in plain words. The skill triggers on testing and QA requests:
 - "Run a full product test of the chat app on dev."
 - "/qa-pipeline:qa ai-gateway#58"
 
-The skill works in five phases and writes its files to a run folder, `~/qa-runs/<date>-<slug>/` by default; set
-`QA_PIPELINE_ROOT` to change it:
-
-1. **Scope**: the change set, the blast radius, and where tests and production differ.
-2. **Plan**: journeys per role, then cases per layer, CI-crucial ones marked.
-3. **Execute**: against the real deployed build, with a pinned build, test accounts and a dollar budget.
-4. **Triage**: cause at `path:line`, a verdict (not built, not deployed, or deployed defect), a duplicate search, then
-   one issue per defect with a `## How to verify` section.
-5. **Report**: one self-contained HTML page, figures first.
-
-It asks before it files issues, comments or touches PRs.
+Each run writes its plan, evidence, findings and report to `~/qa-runs/<date>-<slug>/`; set `QA_PIPELINE_ROOT` to
+change it. It asks before it files issues, comments or touches PRs.
 
 ## Scripts
 
